@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="description" content="DAYBOOK - nhật ký và bảng điều khiển cuộc sống cá nhân">
+<title>DAYBOOK 2.0</title>
+<style>
+:root{color-scheme:dark;--bg:#10131b;--panel:#191e29;--panel2:#202737;--text:#edf1f8;--muted:#9ba7ba;--line:#30394a;--accent:#a6e3c2;--accent2:#78c9a3;--danger:#ff8f9a;--shadow:0 14px 40px #0004}
+:root[data-theme="light"]{color-scheme:light;--bg:#f3f5f8;--panel:#fff;--panel2:#edf1f5;--text:#202735;--muted:#687487;--line:#dce2ea;--accent:#287b59;--accent2:#1c6848;--danger:#c84b5a;--shadow:0 12px 32px #26354a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{max-width:1080px;margin:auto;padding:18px 18px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 22px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:var(--accent);color:#102018;display:grid;place-items:center;font-weight:900;font-size:19px}.brand h1{font-size:20px;letter-spacing:.11em;margin:0}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.13em}.top-actions{display:flex;gap:8px}.icon-btn,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:10px 13px}.icon-btn{width:42px;height:42px;padding:0;font-size:18px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#102018;font-weight:700}.btn.ghost{background:transparent}.btn.danger{color:var(--danger)}.hero{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}.eyebrow{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.12em}.hero h2{font-size:clamp(25px,5vw,36px);line-height:1.15;margin:5px 0}.hero p{margin:5px 0 0;color:var(--muted)}.date-pill{border:1px solid var(--line);background:var(--panel);padding:10px 13px;border-radius:14px;white-space:nowrap;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.stat{padding:15px}.stat b{display:block;font-size:25px;letter-spacing:-.04em}.stat span{color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.card{padding:18px;margin-bottom:14px}.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.card h3{font-size:16px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}.progress{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+.tabs{display:flex;gap:7px;overflow:auto;padding:3px 1px 12px;scrollbar-width:none}.tabs button{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:9px 14px;font-size:13px}.tabs button.active{background:var(--accent);color:#102018;border-color:var(--accent);font-weight:700}
+.page{display:none}.page.active{display:block}.task-form{display:grid;grid-template-columns:1fr auto;gap:8px}.field{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:11px 12px}.task-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.task-row:last-child{border:0}.task-row input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent)}.task-title{flex:1;min-width:0;overflow-wrap:anywhere}.task-title.done{text-decoration:line-through;color:var(--muted)}.tag{font-size:11px;padding:4px 8px;border-radius:99px;background:var(--panel2);color:var(--muted)}.tag.high{color:var(--danger)}.delete{border:0;background:transparent;color:var(--muted);font-size:18px;padding:4px 7px}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick{background:var(--panel2);border-radius:14px;padding:13px}.quick strong{display:block;font-size:19px}.quick span{font-size:12px;color:var(--muted)}
+textarea.field{resize:vertical;min-height:110px}.journal-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px}.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.photo{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--panel2)}.photo img{width:100%;height:100%;object-fit:cover}.photo button{position:absolute;top:5px;right:5px;background:#0009;color:white;border:0;border-radius:50%;width:25px;height:25px}
+.habit-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.habit-row:last-child{border:0}.habit-name{flex:1}.habit-days{display:flex;gap:4px}.day-dot{width:23px;height:23px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font-size:10px;padding:0}.day-dot.on{background:var(--accent);border-color:var(--accent);color:#102018}
+.timeline{border-left:2px solid var(--line);margin-left:7px;padding-left:18px}.event{position:relative;padding:0 0 18px}.event:before{content:"";position:absolute;left:-24px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--panel)}.event h4{margin:0;font-size:14px}.event p{margin:3px 0;color:var(--muted);font-size:13px}
+.chart{display:grid;grid-template-columns:repeat(var(--chart-days,31),minmax(0,1fr));align-items:stretch;gap:2px;height:150px;padding:12px 2px 0;border-bottom:1px solid var(--line);width:100%;min-width:0;overflow:hidden}.bar-wrap{height:100%;min-width:0;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px}.bar{width:65%;max-width:12px;background:var(--accent);border-radius:5px 5px 2px 2px;min-height:2px}.bar-wrap span{font-size:clamp(7px,1.8vw,10px);line-height:1;color:var(--muted);white-space:nowrap}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px}.notice{background:var(--panel2);padding:12px;border-radius:12px;color:var(--muted);font-size:12px}.bottom-nav{display:none}.hidden{display:none!important}
+@media(max-width:720px){.app{padding:13px 13px calc(92px + env(safe-area-inset-bottom))}.top{margin-bottom:18px}.brand h1{font-size:18px}.hero{align-items:start;flex-direction:column}.date-pill{padding:7px 10px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:12px}.stat b{font-size:22px}.layout{grid-template-columns:1fr;gap:0}.card{padding:15px;border-radius:16px}.tabs{display:none}.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--line)}.bottom-nav button{border:0;background:transparent;color:var(--muted);font-size:10px;padding:6px 1px;display:flex;flex-direction:column;align-items:center;gap:3px}.bottom-nav button b{font-size:18px;font-weight:500}.bottom-nav button.active{color:var(--accent)}.journal-meta{grid-template-columns:1fr}.quick-grid{gap:8px}.habit-days{gap:2px}.day-dot{width:20px;height:22px}.task-form{grid-template-columns:1fr auto}.date-pill{font-size:12px}}
+@media(min-width:721px){.bottom-nav{display:none!important}.tabs{display:flex}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">D</div><div><h1>DAYBOOK</h1><small>YOUR PERSONAL SPACE · 2.0</small></div></div>
+ <div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện">☼</button><button class="icon-btn" id="importBtn" aria-label="Nhập bản sao lưu">↧</button><button class="icon-btn" id="backupBtn" aria-label="Xuất bản sao lưu">⇧</button></div>
+</header>
+<section class="hero"><div><div class="eyebrow" id="greeting">YOUR DAY, YOUR STORY</div><h2 id="heroTitle">Chào ngày mới.</h2><p>Một ngày tốt bắt đầu từ những điều nhỏ.</p></div><div class="date-pill" id="todayLabel"></div></section>
+<section class="stats">
+ <div class="stat"><b id="taskStat">0/0</b><span>Công việc hoàn thành</span></div>
+ <div class="stat"><b id="habitStat">0</b><span>Thói quen hôm nay</span></div>
+ <div class="stat"><b id="streakStat">0</b><span>Ngày có ghi chép liên tiếp</span></div>
+ <div class="stat"><b id="journalStat">0</b><span>Ngày đã lưu nhật ký</span></div>
+</section>
+<nav class="tabs" id="topTabs">
+ <button data-page="home" class="active">Tổng quan</button><button data-page="journal">Nhật ký</button><button data-page="habits">Thói quen</button><button data-page="insights">Phân tích</button><button data-page="timeline">Dòng thời gian</button>
+</nav>
+<main>
+<section class="page active" id="page-home">
+ <div class="layout">
+  <div>
+   <div class="card">
+    <div class="card-head"><h3>Việc cần làm hôm nay</h3><span class="muted small" id="taskCount">0 nhiệm vụ</span></div>
+    <form class="task-form" id="taskForm"><input class="field" id="taskInput" placeholder="Thêm một việc cần làm..." maxlength="120" required><button class="btn primary">＋</button></form>
+    <div style="display:flex;gap:8px;margin:10px 0"><select class="field" id="taskPriority" style="max-width:130px"><option value="normal">Ưu tiên vừa</option><option value="high">Ưu tiên cao</option><option value="low">Ưu tiên thấp</option></select><span class="muted small" style="align-self:center">Danh sách theo ngày</span></div>
+    <div id="taskList"></div>
+    <div style="margin-top:13px"><div class="card-head"><span class="muted small">Tiến độ hôm nay</span><b id="taskPercent">0%</b></div><div class="progress"><i id="taskProgress" style="width:0%"></i></div></div>
+   </div>
+   <div class="card">
+    <div class="card-head"><h3>Ghi nhanh trong ngày</h3><button class="btn ghost small" data-go="journal">Mở nhật ký ↗</button></div>
+    <textarea class="field" id="quickNote" placeholder="Có điều gì m muốn nhớ về hôm nay?"></textarea>
+    <div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn primary" id="saveQuick">Lưu ghi chú</button></div>
+   </div>
+  </div>
+  <div>
+   <div class="card">
+    <div class="card-head"><h3>Thói quen hôm nay</h3><button class="btn ghost small" data-go="habits">Quản lý ↗</button></div>
+    <div id="homeHabits"></div>
+   </div>
+   <div class="card">
+    <div class="card-head"><h3>Điểm nhấn tháng</h3><span class="muted small" id="monthLabel"></span></div>
+    <div class="quick-grid"><div class="quick"><strong id="monthTasks">0</strong><span>Việc đã hoàn thành</span></div><div class="quick"><strong id="monthEntries">0</strong><span>Nhật ký đã viết</span></div></div>
+    <p class="muted small" style="margin-bottom:0">Ghi lại một chút mỗi ngày để cuối tháng có điều đáng nhìn lại.</p>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="page" id="page-journal">
+ <div class="card">
+  <div class="card-head"><h3>Nhật ký của m</h3><span class="muted small">Lưu riêng trên thiết bị</span></div>
+  <div class="journal-meta"><label class="small muted">Ngày<input class="field" type="date" id="journalDate"></label><label class="small muted">Tâm trạng<select class="field" id="mood"><option value="🙂">🙂 Bình thường</option><option value="😄">😄 Vui vẻ</option><option value="😌">😌 Bình yên</option><option value="😐">😐 Không rõ</option><option value="😔">😔 Không tốt</option><option value="⚡">⚡ Đầy năng lượng</option></select></label></div>
+  <label class="small muted" style="display:block;margin:12px 0 5px">Tiêu đề</label><input class="field" id="journalTitle" placeholder="Một ngày đáng nhớ..." maxlength="100">
+  <label class="small muted" style="display:block;margin:12px 0 5px">Nội dung</label><textarea class="field" id="journalBody" style="min-height:180px" placeholder="Hôm nay đã xảy ra điều gì? M nghĩ gì, cảm thấy thế nào?"></textarea>
+  <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px"><label class="btn ghost">＋ Thêm ảnh<input id="photoInput" type="file" accept="image/*" multiple hidden></label><span class="muted small">Ảnh được lưu trong bộ nhớ thiết bị.</span></div>
+  <div class="photo-grid" id="photoGrid"></div>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn ghost" id="clearJournal">Xóa nội dung</button><button class="btn primary" id="saveJournal">Lưu nhật ký</button></div>
+ </div>
+ <div class="card"><div class="card-head"><h3>Nhật ký gần đây</h3></div><div id="recentJournals"></div></div>
+</section>
+<section class="page" id="page-habits">
+ <div class="card">
+  <div class="card-head"><h3>Thói quen của m</h3><span class="muted small">Chạm ô ngày để đánh dấu</span></div>
+  <form class="task-form" id="habitForm"><input class="field" id="habitInput" placeholder="Ví dụ: Đọc sách 20 phút" maxlength="70" required><button class="btn primary">＋</button></form>
+  <div id="habitList" style="margin-top:14px"></div>
+ </div>
+ <div class="card"><h3 style="margin:0 0 8px">Một chút đều đặn tạo nên khác biệt</h3><p class="muted small" style="margin:0">Không cần hoàn hảo. Hãy theo dõi sự nhất quán, không phải tự gây áp lực bằng những chuỗi ngày dài.</p></div>
+</section>
+<section class="page" id="page-insights">
+ <div class="card"><div class="card-head"><h3>Tổng quan tháng</h3><input class="field" type="month" id="analyticsMonth" style="max-width:160px"></div>
+  <div class="quick-grid"><div class="quick"><strong id="aTasks">0</strong><span>Nhiệm vụ hoàn thành</span></div><div class="quick"><strong id="aJournals">0</strong><span>Ngày có nhật ký</span></div><div class="quick"><strong id="aHabits">0</strong><span>Lượt hoàn thành thói quen</span></div><div class="quick"><strong id="aRate">0%</strong><span>Tỷ lệ hoàn thành việc</span></div></div>
+ </div>
+ <div class="card"><div class="card-head"><h3>Hoạt động theo ngày</h3><span class="muted small">Số việc hoàn thành</span></div><div class="chart" id="activityChart"></div></div>
+ <div class="card"><div class="card-head"><h3>AI Reflection</h3><span class="tag">Phân tích cá nhân</span></div><p class="muted small">Tổng kết được tạo từ dữ liệu DAYBOOK trên thiết bị, không gửi nhật ký của m lên máy chủ.</p><div id="aiSummary" class="notice"></div><button class="btn primary" id="generateAI" style="margin-top:12px">✦ Tạo tổng kết tháng</button></div>
+</section>
+<section class="page" id="page-timeline">
+ <div class="card"><div class="card-head"><h3>Dòng thời gian</h3><span class="muted small">Những điều đã lưu lại</span></div><div id="timelineList" class="timeline"></div></div>
+</section>
+</main>
+<div class="notice" style="margin-top:8px">DAYBOOK lưu dữ liệu trên trình duyệt hiện tại. Hãy dùng nút ⇧ để xuất bản sao lưu định kỳ. Xóa dữ liệu trình duyệt có thể làm mất dữ liệu chưa sao lưu.</div>
+</div>
+<nav class="bottom-nav" id="bottomNav">
+ <button data-page="home" class="active"><b>⌂</b>Tổng quan</button><button data-page="journal"><b>▤</b>Nhật ký</button><button data-page="habits"><b>✓</b>Thói quen</button><button data-page="insights"><b>▥</b>Phân tích</button><button data-page="timeline"><b>◷</b>Dòng thời gian</button>
+</nav>
+<input type="file" id="importFile" accept="application/json" hidden>
+<script>
+(async()=>{
+'use strict';
+const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10), monthNow=()=>today().slice(0,7);
+const key='daybook_2_data_v22';
+const legacyKey='daybook_2_data';
+const DB_NAME='daybook_pwa_v1', DB_STORE='app_state';
+const blank=()=>({tasks:{},journals:{},habits:[],checks:{},theme:'auto'});
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(DB_STORE))req.result.createObjectStore(DB_STORE)};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function dbGet(){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readonly'),r=tx.objectStore(DB_STORE).get('main');r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error);tx.oncomplete=()=>db.close()})}
+async function dbPut(value){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(value,'main');tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)};tx.onabort=()=>{db.close();reject(tx.error||new Error('IndexedDB transaction aborted'))}})}
+let data;
+try{
+ const stored=await dbGet();
+ if(stored){data=stored}
+ else{
+  // Import an existing browser copy once if available; otherwise start clean.
+  let seed=null;
+  try{seed=localStorage.getItem(key)||localStorage.getItem(legacyKey)}catch{}
+  data=seed?JSON.parse(seed):blank();
+  await dbPut(data);
+ }
+}catch(e){
+ try{const seed=localStorage.getItem(key)||localStorage.getItem(legacyKey);data=seed?JSON.parse(seed):blank()}catch{data=blank()}
+}
+data.tasks ||= {};data.journals ||= {};data.habits ||= [];data.checks ||= {};
+let draftPhotos=[];
+const save=async()=>{try{await dbPut(data);render()}catch(e){alert('Không thể lưu dữ liệu. Hãy xuất bản sao lưu và kiểm tra dung lượng thiết bị.')}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pretty=d=>new Date(d+'T12:00:00').toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const getTasks=d=>(data.tasks[d]||[]);
+function render(){
+ const d=today(), tasks=getTasks(d), done=tasks.filter(x=>x.done).length, pct=tasks.length?Math.round(done/tasks.length*100):0;
+ $('todayLabel').textContent=pretty(d);$('heroTitle').textContent=new Date().getHours()<11?'Chào buổi sáng.':new Date().getHours()<18?'Chào buổi chiều.':'Chào buổi tối.';
+ $('taskStat').textContent=done+'/'+tasks.length;$('habitStat').textContent=data.habits.filter(h=>data.checks[h.id+'_'+d]).length;
+ $('journalStat').textContent=Object.keys(data.journals).length;$('streakStat').textContent=streak();
+ $('taskCount').textContent=tasks.length+' nhiệm vụ';$('taskPercent').textContent=pct+'%';$('taskProgress').style.width=pct+'%';
+ $('taskList').innerHTML=tasks.length?tasks.map((t,i)=>`<div class="task-row"><input type="checkbox" data-task="${i}" ${t.done?'checked':''}><span class="task-title ${t.done?'done':''}">${esc(t.text)}</span><span class="tag ${t.priority==='high'?'high':''}">${t.priority==='high'?'Cao':t.priority==='low'?'Thấp':'Vừa'}</span><button class="delete" data-delete-task="${i}" aria-label="Xóa">×</button></div>`).join(''):'<div class="empty">Chưa có nhiệm vụ. Thêm việc đầu tiên của hôm nay nhé.</div>';
+ $('homeHabits').innerHTML=data.habits.length?data.habits.map(h=>`<div class="habit-row"><span class="habit-name">${esc(h.name)}</span><button class="btn ${data.checks[h.id+'_'+d]?'primary':'ghost'} small" data-check="${h.id}">${data.checks[h.id+'_'+d]?'✓ Đã làm':'Đánh dấu'}</button></div>`).join(''):'<div class="empty">Chưa có thói quen nào.</div>';
+ const month=monthNow(), monthTasks=Object.entries(data.tasks).filter(([k])=>k.startsWith(month)).flatMap(x=>x[1]);
+ $('monthLabel').textContent=new Date().toLocaleDateString('vi-VN',{month:'long',year:'numeric'});$('monthTasks').textContent=monthTasks.filter(t=>t.done).length;$('monthEntries').textContent=Object.keys(data.journals).filter(k=>k.startsWith(month)).length;
+ $('quickNote').value=(data.journals[d]||{}).body||'';
+ renderJournals();renderHabits();renderAnalytics();renderTimeline();
+}
+function streak(){let n=0,dt=new Date();for(let i=0;i<366;i++){let s=dt.toISOString().slice(0,10);if(data.journals[s]||getTasks(s).some(t=>t.done)||data.habits.some(h=>data.checks[h.id+'_'+s])){n++;dt.setDate(dt.getDate()-1)}else break}return n}
+function renderJournals(){
+ $('recentJournals').innerHTML=Object.keys(data.journals).sort().reverse().slice(0,8).map(d=>{let j=data.journals[d];return `<div class="task-row"><span style="font-size:22px">${esc(j.mood||'📔')}</span><div class="task-title"><b>${esc(j.title||'Nhật ký')}</b><div class="muted small">${pretty(d)} · ${(j.body||'').length} ký tự · ${(j.photos||[]).length} ảnh</div></div><button class="btn ghost small" data-open-journal="${d}">Mở</button></div>`}).join('')||'<div class="empty">Nhật ký của m sẽ xuất hiện ở đây.</div>';
+}
+function renderHabits(){
+ const days=Array.from({length:7},(_,i)=>{let dt=new Date();dt.setDate(dt.getDate()-6+i);return dt.toISOString().slice(0,10)});
+ $('habitList').innerHTML=data.habits.length?data.habits.map(h=>`<div class="habit-row" style="display:block"><div style="display:flex;align-items:center;gap:8px;margin-bottom:9px"><b class="habit-name">${esc(h.name)}</b><button class="delete" data-delete-habit="${h.id}">×</button></div><div class="habit-days">${days.map(d=>`<button class="day-dot ${data.checks[h.id+'_'+d]?'on':''}" data-habit-day="${h.id}" data-day="${d}" title="${pretty(d)}">${new Date(d+'T12:00:00').getDate()}</button>`).join('')}</div></div>`).join(''):'<div class="empty">Thêm thói quen đầu tiên của m.</div>';
+}
+function renderAnalytics(){
+ const m=$('analyticsMonth').value||monthNow();$('analyticsMonth').value=m;
+ const tasks=Object.entries(data.tasks).filter(([d])=>d.startsWith(m)).flatMap(x=>x[1]), done=tasks.filter(t=>t.done).length;
+ const journals=Object.keys(data.journals).filter(d=>d.startsWith(m));
+ const checks=Object.entries(data.checks).filter(([k,v])=>v&&k.split('_').slice(-1)[0].startsWith(m)).length;
+ $('aTasks').textContent=done;$('aJournals').textContent=journals.length;$('aHabits').textContent=checks;$('aRate').textContent=tasks.length?Math.round(done/tasks.length*100)+'%':'0%';
+ const [yy,mm]=m.split('-').map(Number),days=new Date(yy,mm,0).getDate(),values=Array.from({length:days},(_,i)=>{let d=m+'-'+String(i+1).padStart(2,'0');return getTasks(d).filter(t=>t.done).length}),max=Math.max(1,...values);
+ $('activityChart').style.setProperty('--chart-days',days);$('activityChart').innerHTML=values.map((v,i)=>`<div class="bar-wrap"><div class="bar" style="height:${Math.max(2,v/max*100)}%"></div><span>${i+1}</span></div>`).join('');
+ $('aiSummary').textContent='Chọn “Tạo tổng kết tháng” để xem những điểm nổi bật từ dữ liệu hiện có.';
+}
+function renderTimeline(){
+ const entries=[];
+ Object.entries(data.journals).forEach(([d,j])=>entries.push({d,type:'journal',title:j.title||'Nhật ký',body:j.body||'',mood:j.mood||'📔',photos:j.photos||[]}));
+ Object.entries(data.tasks).forEach(([d,ts])=>ts.filter(t=>t.done).forEach(t=>entries.push({d,type:'task',title:'Hoàn thành: '+t.text,body:'Một nhiệm vụ đã được hoàn thành.',mood:'✓'})));
+ entries.sort((a,b)=>b.d.localeCompare(a.d));
+ $('timelineList').innerHTML=entries.slice(0,80).map(e=>`<div class="event"><h4>${esc(e.mood)} ${esc(e.title)}</h4><p>${pretty(e.d)} · ${e.type==='journal'?'Nhật ký':'Công việc'}</p>${e.body?`<p>${esc(e.body.slice(0,180))}</p>`:''}${e.photos.length?`<p>${e.photos.length} ảnh đính kèm</p>`:''}</div>`).join('')||'<div class="empty">Dòng thời gian đang chờ những kỷ niệm đầu tiên.</div>';
+}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();let text=$('taskInput').value.trim();if(!text)return;let d=today();data.tasks[d]||=[];data.tasks[d].push({text,priority:$('taskPriority').value,done:false,id:Date.now()});$('taskInput').value='';save()});
+$('taskList').addEventListener('change',e=>{if(e.target.matches('[data-task]')){let t=getTasks(today())[+e.target.dataset.task];if(t){t.done=e.target.checked;save()}}});
+$('taskList').addEventListener('click',e=>{let b=e.target.closest('[data-delete-task]');if(b){let d=today();data.tasks[d].splice(+b.dataset.deleteTask,1);save()}});
+$('saveQuick').onclick=()=>{let d=today();data.journals[d]||={title:'',mood:'🙂',photos:[]};data.journals[d].body=$('quickNote').value;save();};
+$('habitForm').addEventListener('submit',e=>{e.preventDefault();let name=$('habitInput').value.trim();if(!name)return;data.habits.push({id:String(Date.now()),name});$('habitInput').value='';save()});
+$('habitList').addEventListener('click',e=>{let b=e.target.closest('[data-habit-day]');if(b){let k=b.dataset.habitDay+'_'+b.dataset.day;data.checks[k]=!data.checks[k];save();return}let del=e.target.closest('[data-delete-habit]');if(del){data.habits=data.habits.filter(h=>h.id!==del.dataset.deleteHabit);save()}});
+$('homeHabits').addEventListener('click',e=>{let b=e.target.closest('[data-check]');if(b){let k=b.dataset.check+'_'+today();data.checks[k]=!data.checks[k];save()}});
+$('journalDate').value=today();
+function loadJournal(){let d=$('journalDate').value,j=data.journals[d]||{};$('journalTitle').value=j.title||'';$('journalBody').value=j.body||'';$('mood').value=j.mood||'🙂';draftPhotos=[...(j.photos||[])];renderPhotos()}
+function renderPhotos(){$('photoGrid').innerHTML=draftPhotos.map((src,i)=>`<div class="photo"><img src="${src}" alt="Ảnh nhật ký"><button data-remove-photo="${i}">×</button></div>`).join('')}
+$('journalDate').addEventListener('change',loadJournal);
+async function compressPhoto(file){
+ try{
+  const bitmap=await createImageBitmap(file), max=1600, scale=Math.min(1,max/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
+  return canvas.toDataURL('image/jpeg',0.78);
+ }catch{
+  return await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)});
+ }
+}
+$('photoInput').addEventListener('change',async e=>{for(const f of [...e.target.files]){if(!f.type.startsWith('image/'))continue;try{draftPhotos.push(await compressPhoto(f))}catch{alert('Không thể đọc một ảnh. Thử chọn ảnh khác nhé.')}}e.target.value='';renderPhotos()});
+$('photoGrid').addEventListener('click',e=>{let b=e.target.closest('[data-remove-photo]');if(b){draftPhotos.splice(+b.dataset.removePhoto,1);renderPhotos()}});
+$('saveJournal').onclick=()=>{let d=$('journalDate').value;if(!d)return;data.journals[d]={title:$('journalTitle').value.trim(),body:$('journalBody').value,mood:$('mood').value,photos:draftPhotos};save();alert('Đã lưu nhật ký.')};
+$('clearJournal').onclick=()=>{if(confirm('Xóa nội dung đang chỉnh sửa?')){$('journalTitle').value='';$('journalBody').value='';draftPhotos=[];renderPhotos()}};
+$('recentJournals').addEventListener('click',e=>{let b=e.target.closest('[data-open-journal]');if(b){$('journalDate').value=b.dataset.openJournal;loadJournal();window.scrollTo({top:0,behavior:'smooth'})}});
+$('analyticsMonth').addEventListener('change',renderAnalytics);
+$('generateAI').onclick=()=>{
+ const m=$('analyticsMonth').value||monthNow(),ts=Object.entries(data.tasks).filter(([d])=>d.startsWith(m)).flatMap(x=>x[1]),done=ts.filter(t=>t.done).length,entries=Object.entries(data.journals).filter(([d])=>d.startsWith(m)),habitCount=Object.entries(data.checks).filter(([k,v])=>v&&k.split('_').slice(-1)[0].startsWith(m)).length;
+ const rate=ts.length?Math.round(done/ts.length*100):0;
+ let lines=[`Trong ${m}, m đã hoàn thành ${done}/${ts.length} nhiệm vụ (${rate}%).`, `M đã lưu ${entries.length} ngày nhật ký và đánh dấu ${habitCount} lượt hoàn thành thói quen.`];
+ if(rate>=75&&ts.length)lines.push('Điểm sáng: tỷ lệ hoàn thành công việc khá tốt. Hãy xem những cách tổ chức đã giúp m duy trì nhịp độ này.');
+ else if(ts.length)lines.push('Gợi ý: thử chọn 1–3 việc quan trọng nhất mỗi ngày và chia việc lớn thành bước nhỏ hơn.');
+ else lines.push('Dữ liệu công việc còn ít. Hãy thêm nhiệm vụ để báo cáo tháng sau có cơ sở rõ hơn.');
+ if(entries.length){let moods={};entries.forEach(([d,j])=>moods[j.mood||'🙂']=(moods[j.mood||'🙂']||0)+1);let top=Object.entries(moods).sort((a,b)=>b[1]-a[1])[0];lines.push(`Tâm trạng được ghi lại nhiều nhất: ${top[0]} (${top[1]} lần).`)}
+ lines.push('Câu hỏi nhìn lại: Điều gì trong tháng này khiến m tự hào, và điều gì m muốn làm khác đi vào tháng tới?');
+ $('aiSummary').innerHTML=lines.map(x=>`<p style="margin:0 0 8px">${esc(x)}</p>`).join('');
+};
+$('themeBtn').onclick=()=>{let root=document.documentElement,current=root.dataset.theme||'dark';let next=current==='dark'?'light':'dark';root.dataset.theme=next;data.theme=next;dbPut(data).catch(()=>alert('Không thể lưu thay đổi giao diện.'));$('themeBtn').textContent=next==='dark'?'☼':'☾'};
+function applyTheme(){let t=data.theme||'auto';if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;$('themeBtn').textContent=t==='dark'?'☼':'☾'}
+$('backupBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='daybook-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.tasks||!x.journals||!x.habits)throw Error();if(confirm('Nhập bản sao lưu sẽ thay thế dữ liệu hiện tại. Tiếp tục?')){data=x;save();applyTheme();alert('Đã khôi phục dữ liệu.')}}catch{alert('File sao lưu không hợp lệ.')}e.target.value=''};
+
+applyTheme();loadJournal();render();
+if(navigator.storage?.persist) navigator.storage.persist().catch(()=>{});
+})();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(err=>console.warn('Service worker:',err)));}
+</script>
+</body></html>
